@@ -59,10 +59,10 @@ Hola, os pego dos manuales creados para poder trabajar con mongodb en local:
 - **Directorio de Datos**: Asegúrate de que el directorio de datos (`/data/db` en Mac o especificado en la instalación de Windows) exista, ya que es donde MongoDB almacenará toda la información de la base de datos.
 
 Con estos pasos, deberías tener MongoDB instalado y funcionando en tu sistema, listo para usar.
------
 
 
 
+------
 **Manual Paso a Paso para Crear una Base de Datos en MongoDB con el Archivo JavaScript (.js)**
 
 ### Introducción
