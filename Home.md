@@ -4,7 +4,7 @@ Hola, os pego dos manuales creados para poder trabajar con mongodb en local:
 
 
 ------
-**Guía Rápida para Instalar MongoDB en Mac y Windows**
+**Guía Rápida para Instalar MongoDB en Mac, Windows y Linux**
 
 ## Instalación de MongoDB en Mac
 
@@ -72,6 +72,24 @@ db.createUser({
 ```
 db.getUser("admin")
 ```
+
+
+## Instalación de MongoDB en Linux
+
+1. Ejecuta el siguiente comando en la terminal para importar la clave de firma: `wget -qO - https://www.mongodb.org/static/pgp/server-6.0.asc | sudo apt-key add -`
+
+2. Para distribuciones basadas en Debian/Ubuntu, agrega el repositorio con este comando: `echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu focal/mongodb-org/6.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-6.0.list`
+
+3. Actualiza la lista de paquetes e instala MongoDB con los siguientes comandos: `sudo apt-get update && sudo apt-get install -y mongodb-org`
+
+4. Inicia el servicio de MongoDB con el siguiente comando: `sudo systemctl start mongod`
+
+5. Para habilitar MongoDB al iniciar el sistema, usa: `sudo systemctl enable mongod`
+
+6. Comprueba si el servicio está corriendo con: `sudo systemctl status mongod`
+
+7. Ejecuta `mongosh` para entrar al shell de MongoDB.
+
 
 ### Notas Finales
 - **Archivos de Configuración**: En ambas plataformas, MongoDB utiliza un archivo de configuración (`mongod.conf`) que se puede modificar para cambiar configuraciones como el puerto, ruta de almacenamiento de datos, etc.
