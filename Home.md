@@ -6,7 +6,7 @@ Hola, os pego dos manuales creados para poder trabajar con mongodb en local:
 ------
 **Guía Rápida para Instalar MongoDB en Mac y Windows**
 
-### Instalación de MongoDB en Mac
+## Instalación de MongoDB en Mac
 
 1. **Instalar Homebrew (si no lo tienes)**:
    - Abre la terminal y ejecuta:
@@ -33,7 +33,7 @@ Hola, os pego dos manuales creados para poder trabajar con mongodb en local:
 4. **Acceder a MongoDB**:
    - Ejecuta `mongosh` en la terminal para conectarte al shell de MongoDB y empezar a trabajar con la base de datos.
 
-### Instalación de MongoDB en Windows
+## Instalación de MongoDB en Windows
 
 1. **Descargar el Instalador**:
    - Ve a la página oficial de MongoDB: [MongoDB Download Center](https://www.mongodb.com/try/download/community) y selecciona la versión adecuada para Windows.
@@ -54,7 +54,7 @@ Hola, os pego dos manuales creados para poder trabajar con mongodb en local:
 5. **Acceder a MongoDB**:
    - Abre una terminal (CMD o PowerShell) y ejecuta `mongosh` para acceder al shell de MongoDB y empezar a trabajar con la base de datos.
 
-## Creación de usuario admin en mongosh (en caso de no tenerlo):
+### Creación de usuario admin en mongosh (en caso de no tenerlo):
 1. Accede a la base de datos admin en MongoDB:
 ```use admin```
 2. Crear el usuario admin con permisos en la base de datos wander:
