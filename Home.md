@@ -54,6 +54,25 @@ Hola, os pego dos manuales creados para poder trabajar con mongodb en local:
 5. **Acceder a MongoDB**:
    - Abre una terminal (CMD o PowerShell) y ejecuta `mongosh` para acceder al shell de MongoDB y empezar a trabajar con la base de datos.
 
+## Creación de usuario admin en mongosh (en caso de no tenerlo):
+1. Accede a la base de datos admin en MongoDB:
+```use admin```
+2. Crear el usuario admin con permisos en la base de datos wander:
+```
+db.createUser({
+  user: 'admin',
+  pwd: 'password',
+  roles: [
+    { role: 'dbOwner', db: 'wander' },
+    { role: 'readWrite', db: 'wander' }
+  ]
+})
+```
+3. Verificar que el usuario se creó correctamente:
+```
+db.getUser("admin")
+```
+
 ### Notas Finales
 - **Archivos de Configuración**: En ambas plataformas, MongoDB utiliza un archivo de configuración (`mongod.conf`) que se puede modificar para cambiar configuraciones como el puerto, ruta de almacenamiento de datos, etc.
 - **Directorio de Datos**: Asegúrate de que el directorio de datos (`/data/db` en Mac o especificado en la instalación de Windows) exista, ya que es donde MongoDB almacenará toda la información de la base de datos.
