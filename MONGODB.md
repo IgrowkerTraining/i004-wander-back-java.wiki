@@ -21,7 +21,7 @@ El archivo `.env` contiene las credenciales y configuraciones sensibles necesari
    ```env
    MONGO_DB_URI=mongodb+srv://<usuario>:<contraseña>@wanderDB.j7bl8.mongodb.net/wanderDB?retryWrites=true&w=majority&appName=wanderDB
    
-   //resto del archivo .env
+   JWT_SECRET_KEY=6q/z7A+RtW8YlE9x0VbnF8Lg3Dd2bNd5Q+qKbC/uFbA=
    ```
 3. **Nota**: La URI de conexión contiene el nombre de usuario y la contraseña de la base de datos. Por favor, manipula este archivo con precaución para evitar posibles filtraciones.
 
@@ -36,7 +36,7 @@ El archivo `application.properties` se utiliza para configurar la aplicación Sp
    spring.application.name=Wander
 
    # MongoDB configuration
-   spring.data.mongodb.uri=mongodb+srv://<usuario>:<contraseña>@wanderDB.j7bl8.mongodb.net/wanderDB?retryWrites=true&w=majority&appName=wanderDB
+   spring.data.mongodb.uri=${MONGO_DB_URI}
 
    # Set log level to DEBUG to facilitate debugging
    logging.level.org.springframework.data.mongodb=DEBUG
