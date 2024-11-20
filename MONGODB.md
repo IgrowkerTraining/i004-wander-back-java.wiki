@@ -1,6 +1,73 @@
 Welcome to the i004-wander-back-java wiki!
 
-Hola, os pego dos manuales creados para poder trabajar con mongodb en local:
+Hola, os pego varios manuales creados para poder trabajar con mongodb en remoto y en local :
+------
+
+**Manual para la Conexión a la Base de Datos MongoDB remota en el Proyecto Wander**
+
+Este manual tiene como objetivo ayudar al equipo de BACK JAVA del proyecto Wander a configurar correctamente la conexión a la base de datos MongoDB. Sigue los pasos detallados para asegurar que tu entorno de desarrollo esté correctamente configurado.
+
+### 1. Requisitos Previos
+- **Java 17**: Asegúrate de tener instalada la versión 17 de Java.
+- **Maven**: Debes tener Maven instalado para manejar las dependencias del proyecto.
+- **MongoDB Atlas Account**: Asegúrate de tener acceso a la instancia de MongoDB Atlas proporcionada.
+
+### 2. Configuración del Archivo `.env`
+El archivo `.env` contiene las credenciales y configuraciones sensibles necesarias para conectarse a la base de datos. Este archivo no debe ser compartido en repositorios públicos.
+
+1. Crea un archivo llamado `.env` en la raíz del proyecto.
+2. Copia y pega la siguiente configuración cambiando el usuario y la contraseña por la facilitada por el equipo DevOps:
+
+   ```env
+   MONGO_DB_URI=mongodb+srv://<usuario>:<contraseña>@wanderDB.j7bl8.mongodb.net/wanderDB?retryWrites=true&w=majority&appName=wanderDB
+   
+   //resto del archivo .env
+   ```
+3. **Nota**: La URI de conexión contiene el nombre de usuario y la contraseña de la base de datos. Por favor, manipula este archivo con precaución para evitar posibles filtraciones.
+
+### 3. Configuración del Archivo `application.properties`
+El archivo `application.properties` se utiliza para configurar la aplicación Spring Boot.
+
+1. Abre el archivo `src/main/resources/application.properties`.
+2. Asegúrate de tener la siguiente configuración:
+
+   ```properties
+   # Application name
+   spring.application.name=Wander
+
+   # MongoDB configuration
+   spring.data.mongodb.uri=mongodb+srv://BackElias:baz9RIBSCbK9tHvi@wanderDB.j7bl8.mongodb.net/wanderDB?retryWrites=true&w=majority&appName=wanderDB
+
+   # Set log level to DEBUG to facilitate debugging
+   logging.level.org.springframework.data.mongodb=DEBUG
+
+   # Spring Security
+   jwt.secret=${JWT_SECRET_KEY}
+   jwt.expiration=3600000
+
+   spring.config.import=optional:file:.env[.properties]
+   ```
+
+### 4. Comprobación de Conexión a la Base de Datos
+1. Asegúrate de que la URI en el archivo `.env` es correcta y contiene el nombre de usuario y la contraseña proporcionados.
+2. Una vez configurados los archivos `.env` y `application.properties`, ejecuta la aplicación en tu IDE:
+3. Verifica en la consola que la aplicación se conecta correctamente a MongoDB. Deberías ver un mensaje similar a:
+   
+   ```
+   INFO  org.mongodb.driver.cluster  - Monitor thread successfully connected to server with description...
+   ```
+
+### 5. Problemas Comunes
+- **Error de Autenticación**: Revisa la URI de conexión en el archivo `.env` y asegúrate de que el nombre de usuario y contraseña son correctos.
+- **No se Encuentra la Base de Datos**: Asegúrate de que la URI contenga el nombre correcto de la base de datos.
+- **Variables de Entorno No Cargadas**: Revisa que el archivo `.env` esté ubicado en la raíz del proyecto y que las variables estén correctamente nombradas.
+
+### 6. Seguridad
+- **No compartir las credenciales**: No subas el archivo `.env` al repositorio, ya que contiene información sensible. Asegúrate de añadirlo a tu `.gitignore`.
+
+Si tienes alguna duda o problema, no dudes en ponerte en contacto conmigo para resolverlo juntos.
+Elías Barrera, equipo Back Java.
+
 
 
 ------
