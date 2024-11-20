@@ -36,7 +36,7 @@ El archivo `application.properties` se utiliza para configurar la aplicación Sp
    spring.application.name=Wander
 
    # MongoDB configuration
-   spring.data.mongodb.uri=mongodb+srv://BackElias:baz9RIBSCbK9tHvi@wanderDB.j7bl8.mongodb.net/wanderDB?retryWrites=true&w=majority&appName=wanderDB
+   spring.data.mongodb.uri=mongodb+srv://<usuario>:<contraseña>@wanderDB.j7bl8.mongodb.net/wanderDB?retryWrites=true&w=majority&appName=wanderDB
 
    # Set log level to DEBUG to facilitate debugging
    logging.level.org.springframework.data.mongodb=DEBUG
