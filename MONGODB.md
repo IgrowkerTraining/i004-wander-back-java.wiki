@@ -66,6 +66,7 @@ El archivo `application.properties` se utiliza para configurar la aplicación Sp
 - **No compartir las credenciales**: No subas el archivo `.env` al repositorio, ya que contiene información sensible. Asegúrate de añadirlo a tu `.gitignore`.
 
 Si tienes alguna duda o problema, no dudes en ponerte en contacto conmigo para resolverlo juntos.
+
 Elías Barrera, equipo Back Java.
 
 
